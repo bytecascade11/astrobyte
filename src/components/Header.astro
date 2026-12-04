@@ -16,6 +16,11 @@ const isActive = (path: string) => {
   if (path === "/") return currentPath === "/";
   return currentPath === path || currentPath.startsWith(path + "/");
 };
+
+// Santa hat: shows Dec 1 to Jan 5 (evaluated at build time)
+const now = new Date();
+const showHat =
+  now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 5);
 ---
 
 <header class="relative">
@@ -30,7 +35,22 @@ const isActive = (path: string) => {
   <div class="mx-auto flex max-w-app flex-col sm:flex-row items-center justify-between">
     <div class="relative flex w-full items-center justify-between bg-background p-4 sm:py-6">
       <!-- Logo -->
-      <a href="/" class="text-xl font-semibold sm:text-2xl">
+      <a href="/" class="relative inline-block text-xl font-semibold sm:text-2xl">
+        {
+          showHat && (
+            <svg
+              class="pointer-events-none absolute -top-3 -left-2 -rotate-[18deg]"
+              viewBox="0 0 64 48"
+              width="28"
+              height="22"
+              aria-hidden="true"
+            >
+              <path d="M8 40 C10 14 30 4 50 12 C46 20 40 28 38 40 Z" fill="#d62828" />
+              <rect x="4" y="36" width="42" height="9" rx="4.5" fill="#fff" stroke="#ddd" stroke-width="0.5" />
+              <circle cx="52" cy="12" r="6" fill="#fff" stroke="#ddd" stroke-width="0.5" />
+            </svg>
+          )
+        }
         {SITE.title}
       </a>
 
