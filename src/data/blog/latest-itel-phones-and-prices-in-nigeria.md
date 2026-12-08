@@ -2,11 +2,11 @@
 title: "Latest itel Phones and Their Prices in Nigeria (December 2026)"
 description: "December 2026 update: itel's current phones and their listed Nigerian prices, from the A200+ to the Power 80 and Super 26 Ultra, with battery sizes and who each one suits."
 author: "iSamuel"
-pubDatetime: 2026-12-08T08:17:00Z
+pubDatetime: 2026-12-08T08:19:00Z
 coverImage: "/assets/posts/latest-itel-phones-nigeria-lineup-cover.jpg"
 coverImageAlt: "itel Power 80, City 200 and A300+ shown side by side"
 slug: "latest-itel-phones-and-prices-in-nigeria"
-tags: ["itel", "opinions", "technology*]
+tags: ["itel", "opinions", "technology"]
 ---
 
 ## Table of Contents 
