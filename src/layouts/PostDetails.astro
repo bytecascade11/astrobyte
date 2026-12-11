@@ -169,15 +169,6 @@ const postSlug = post.id;
       ]}
     />
     <BackButton />
-
-    <!-- Newor Media: right after the Go back button.
-         The Newor script itself is loaded once in Layout.astro <head>.
-         SPACE IS RESERVED (250px) so the cover image, title and article
-         do not jump down when the ad fills in. -->
-    <div class="newor-slot">
-      <!-- 728x90/300x250/320x50/468x60 -->
-      <div id="waldo-tag-55824"></div>
-    </div>
   </div>
 
   <main
@@ -236,12 +227,6 @@ const postSlug = post.id;
           Learn more about iSamuel and ReviByte →
         </a>
       </div>
-    </div>
-
-    <!-- Newor Media: Before Related Posts (space reserved) -->
-    <div class="newor-before-related">
-      <!-- 728x90/300x250/320x50/468x60 -->
-      <div id="waldo-tag-55825"></div>
     </div>
 
     <!-- Prev / Next -->
@@ -380,34 +365,6 @@ const postSlug = post.id;
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 0.5rem;
-  }
-
-  /* ── Newor Media slot (full row under the Go back button) ──
-     Was min-height: 0, which let the page jump down when the ad loaded.
-     250px matches the tallest common size (300x250). */
-  .newor-slot {
-    flex: 0 0 100%;
-    width: 100%;
-    min-height: 250px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    contain: layout;
-  }
-
-  /* Newor unit before Related Posts */
-  .newor-before-related {
-    margin: 1.5rem 0;
-    min-height: 250px;
-    display: flex;
-    justify-content: center;
-    contain: layout;
-  }
-
-  /* Injected Newor containers must not add extra margin inside reserved boxes */
-  .newor-slot :global([id^="waldo-display-unit"]),
-  .newor-before-related :global([id^="waldo-display-unit"]) {
-    margin: 0 auto;
   }
 
   /* ── Post header ── */
