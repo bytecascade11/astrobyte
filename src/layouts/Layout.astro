@@ -226,85 +226,6 @@ const softwareAppSchema = {
       />
     )}
 
-    <!-- NEWOR MEDIA (WALDO) — GLOBAL SPACE RESERVATION.
-         Newor injects its ad containers after load, which pushes content
-         down. These rules give every Waldo/GPT container a fixed size from
-         the moment it is inserted, and keep it from resizing the page. -->
-    <style is:global>
-      /* In-content display units (e.g. waldo-display-unit-55824) */
-      [id^="waldo-display-unit"],
-      .waldo-display-unit {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        min-height: 250px;      /* 300x250 / 336x280 units */
-        margin: 0 auto;
-        overflow: hidden;
-        contain: layout;
-      }
-
-      /* Google Publisher Tag slots that Newor creates */
-      [id^="div-gpt-ad"] {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        max-width: 100%;
-      }
-
-      /* Sticky footer wrapper: 320x50 on phones, 728x90 on larger screens.
-         It is fixed to the viewport, so it must never take space in the flow. */
-      #waldo-sticky-footer-wrapper {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 9998;
-        min-height: 50px;
-        max-height: 100px;
-        overflow: hidden;
-        contain: layout;
-      }
-      @media (min-width: 768px) {
-        #waldo-sticky-footer-wrapper { min-height: 90px; }
-      }
-    </style>
-
-    <!-- Newor Media (Waldo) script — exact URL from the Newor dashboard (site 55542).
-         The script initializes itself; no extra init call is needed.
-         It now starts AFTER the page has loaded and the browser is idle, so its
-         heavy ad setup no longer competes with the first taps. All ad containers
-         have reserved space, so starting later causes no layout shift.
-         Add ?nonewor=1 to any URL to test the page without Newor. -->
-    <script is:inline>
-      (function () {
-        if (location.search.indexOf('nonewor=1') !== -1) return;
-        var loaded = false;
-
-        function load() {
-          if (loaded) return;
-          loaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://cdn.thisiswaldo.com/static/js/55542.js';
-          document.head.appendChild(s);
-        }
-
-        function arm() {
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(load, { timeout: 2500 });
-          } else {
-            setTimeout(load, 2000);
-          }
-        }
-
-        if (document.readyState === 'complete') {
-          arm();
-        } else {
-          window.addEventListener('load', arm, { once: true });
-        }
-      })();
-    </script>
-
   </head>
   <body>
 
@@ -452,12 +373,6 @@ const softwareAppSchema = {
     <!-- SIDEBAR — rendered LAST so it's on top of everything -->
     <Sidebar />
 
-    <!-- Sticky Footer (Newor Media) 728x90/320x50.
-         The sticky footer is fixed to the screen, so this container takes no
-         space in the page. The spacer below stops it covering the footer. -->
-    <div id="waldo-tag-55828"></div>
-    <div class="newor-sticky-spacer" aria-hidden="true"></div>
-
 
 <script is:inline>
 if (location.search.includes('debug=1')) {
@@ -529,12 +444,12 @@ if (location.search.includes('debug=1')) {
     }).observe({ type: 'long-animation-frame', buffered: true });
   } catch (err) { log('(long-animation-frame not supported)'); }
 
-  // Shows when Newor/ad containers are inserted and where
+  // Shows when ad containers are inserted and where
   new MutationObserver((muts) => {
     for (const m of muts) for (const n of m.addedNodes) {
       if (n.nodeType !== 1 || box.contains(n)) continue;
       const id = (n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : '');
-      if (/waldo|gpt|google_ads|adsbygoogle/i.test(id))
+      if (/gpt|google_ads|adsbygoogle/i.test(id))
         log('INJECT @' + ms(performance.now()) + ' ' + sel(n) + ' into ' + sel(m.target));
     }
   }).observe(document.documentElement, { childList: true, subtree: true });
@@ -543,8 +458,6 @@ if (location.search.includes('debug=1')) {
   window.addEventListener('load', () => setTimeout(() => {
     const s = document.querySelector('.ad-slot--bottom');
     if (s) log('ad-slot--bottom height: ' + s.offsetHeight + 'px');
-    document.querySelectorAll('[id^="waldo-display-unit"]').forEach((w) =>
-      log('waldo unit ' + w.id + ' height: ' + w.offsetHeight + 'px'));
     log('--- Slowest 3rd-party scripts ---');
     performance.getEntriesByType('resource')
       .filter((r) => r.initiatorType === 'script' && !r.name.includes(location.host))
@@ -585,12 +498,6 @@ if (location.search.includes('debug=1')) {
         aspect-ratio: 1200 / 630;   /* reserves image height before it loads */
         object-fit: cover;
         margin: 0;
-      }
-
-      /* Keeps the fixed Newor sticky footer from covering the page footer */
-      .newor-sticky-spacer { height: 50px; }
-      @media (min-width: 768px) {
-        .newor-sticky-spacer { height: 90px; }
       }
     </style>
   </body>
