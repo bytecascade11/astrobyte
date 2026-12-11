@@ -126,9 +126,6 @@ const { noMarginTop = false } = Astro.props;
         <!-- Divider -->
         <div class="footer-divider"></div>
 
-        <!-- Waldo tag — space is reserved so the content below never jumps -->
-        <div id="waldo-tag-55832" class="newor-footer-unit"></div>
-
         <!-- Microsoft Store Badge -->
         <div class="footer-store">
           <a
@@ -436,14 +433,6 @@ const { noMarginTop = false } = Astro.props;
   .footer-nav a:hover {
     color: var(--color-accent);
     opacity: 1;
-  }
-
-  /* ── Newor Media footer unit: reserved space prevents layout shift ── */
-  .newor-footer-unit {
-    width: 100%;
-    min-height: 280px;
-    margin-bottom: 1rem;
-    contain: layout;
   }
 
   /* ── Microsoft Store Badge ── */
