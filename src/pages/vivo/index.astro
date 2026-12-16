@@ -21,13 +21,22 @@ const seriesMeta: Record<string, { label: string; blurb: string }> = {
   S: { label: "S Series", blurb: "Selfie-focused" },
 };
 
-const grouped = seriesOrder
-  .map(series => ({
-    series,
+// Accepts "X", "x", "X Series" or "x-series"
+const getSeries = (p: (typeof sorted)[number]) =>
+  String(p.data.series ?? "").replace(/[\s-]*series$/i, "").trim().toUpperCase();
+
+const grouped = [
+  ...seriesOrder.map(series => ({
+    series: series as string,
     meta: seriesMeta[series],
-    posts: sorted.filter(p => p.data.series === series),
-  }))
-  .filter(g => g.posts.length > 0);
+    posts: sorted.filter(p => getSeries(p) === series),
+  })),
+  {
+    series: "other",
+    meta: { label: "More Vivo Posts", blurb: "Guides, news and other models" },
+    posts: sorted.filter(p => !(seriesOrder as readonly string[]).includes(getSeries(p))),
+  },
+].filter(g => g.posts.length > 0);
 
 const itemListSchema = {
   "@context": "https://schema.org",
@@ -37,7 +46,7 @@ const itemListSchema = {
   "itemListElement": sorted.map((post, i) => ({
     "@type": "ListItem",
     "position": i + 1,
-    "url": `${SITE.url}/vivo/${post.data.slug ?? post.id}/`,
+    "url": `${SITE.website}vivo/${post.data.slug ?? post.id}/`,
     "name": post.data.title,
   })),
 };
