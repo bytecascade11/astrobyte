@@ -1,8 +1,8 @@
 ---
 title: "How to Get a Foreign Number for WhatsApp in Nigeria"
-description: "How Nigerians can get a foreign number for WhatsApp in naira, when to rent or buy once, and how to avoid losing your account.
+description: "How Nigerians can get a foreign number for WhatsApp in naira, when to rent or buy once, and how to avoid losing your account."
 author: Gsubz
-pubDatetime: 2026-12-25T14:21:00Z
+pubDatetime: 2026-12-25T14:29:00Z
 coverImage: "/assets/posts/foreign-number-whatsapp-cover.jpg"
 coverImageAlt: "Illustration of a phone showing a masked +44 number and verification code, beside the title Foreign Number for WhatsApp in Nigeria"
 slug: "foreign-number-for-whatsapp-in-nigeria"
