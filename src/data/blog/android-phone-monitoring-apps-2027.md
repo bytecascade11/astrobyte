@@ -10,7 +10,6 @@ tags:
   - android
   - app
   - parental-control
-  - sponsored 
 ---
 
 ## Table of Contents 
